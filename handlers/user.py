@@ -25,7 +25,6 @@ async def cmd_start(message: Message, state: FSMContext):
     user = await db.get_user(message.from_user.id)
 
     if not user:
-        # Yangi user — til tanlash
         await db.add_user(
             message.from_user.id,
             message.from_user.username or "",
@@ -39,6 +38,23 @@ async def cmd_start(message: Message, state: FSMContext):
         return
 
     lang = user['language']
+
+    # Deep link: /start contest_ID
+    args = message.text.split(maxsplit=1)
+    if len(args) > 1 and args[1].startswith("contest_"):
+        try:
+            contest_id = int(args[1].split("_")[1])
+            contest = await db.get_contest(contest_id)
+            if contest and contest['status'] == 'active':
+                await message.answer(
+                    _(lang, "start", name=message.from_user.full_name),
+                    reply_markup=main_menu_keyboard(lang, is_admin(message.from_user.id))
+                )
+                await send_contest_info(message, contest, lang)
+                return
+        except (ValueError, IndexError):
+            pass
+
     await message.answer(
         _(lang, "start", name=message.from_user.full_name),
         reply_markup=main_menu_keyboard(lang, is_admin(message.from_user.id))
@@ -119,7 +135,11 @@ async def send_contest_info(message_or_cb, contest, lang: str):
              start_date=format_datetime(contest['start_date']),
              end_date=format_datetime(contest['end_date']))
 
-    kb = join_contest_keyboard(lang, contest['id'])
+    bot = message_or_cb.bot if isinstance(message_or_cb, CallbackQuery) else message_or_cb.bot
+    bot_info = await bot.get_me()
+    kb = join_contest_keyboard(lang, contest['id'],
+                               bot_username=bot_info.username,
+                               contest_title=contest['title'])
 
     if isinstance(message_or_cb, CallbackQuery):
         await message_or_cb.message.answer(text, reply_markup=kb, parse_mode="HTML")
@@ -164,6 +184,12 @@ async def join_contest(callback: CallbackQuery):
                 parse_mode="HTML"
             )
             await callback.answer()
+            return
+
+    # Reaksiya tekshiruvi
+    if contest.get('reaction_required'):
+        if not await db.has_reaction(contest_id, callback.from_user.id):
+            await callback.answer(_(lang, "reaction_not_done"), show_alert=True)
             return
 
     # Qatnashish
@@ -219,6 +245,12 @@ async def check_subscription(callback: CallbackQuery):
         current = await db.get_participants_count(contest_id)
         if current >= contest['max_participants']:
             await callback.answer(_(lang, "contest_full"), show_alert=True)
+            return
+
+    # Reaksiya tekshiruvi
+    if contest.get('reaction_required'):
+        if not await db.has_reaction(contest_id, callback.from_user.id):
+            await callback.answer(_(lang, "reaction_not_done"), show_alert=True)
             return
 
     await db.add_participant(contest_id, callback.from_user.id)

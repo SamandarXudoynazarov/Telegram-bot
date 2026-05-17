@@ -27,6 +27,7 @@ TEXTS = {
         "📅 <b>End:</b> {end_date}"
     ),
     "join_contest": "✅ Participate",
+    "share_btn": "📤 Share",
     "already_joined": "✅ You are already participating!",
     "joined_success": "🎉 Congratulations! You are participating!",
     "not_subscribed": (
@@ -63,6 +64,10 @@ TEXTS = {
     ),
     "invalid_date": "❌ Invalid date format! Try again.",
     "invalid_number": "❌ Please enter a number!",
+    "enter_banner_photo": (
+        "🖼 Send an image for the contest.\n"
+        "Or press \"⏭ Skip\" to skip."
+    ),
     "add_channels": (
         "📢 Now add required channels.\n\n"
         "Bot must be <b>admin</b> in the channel!\n\n"
@@ -93,6 +98,10 @@ TEXTS = {
     "manage_buttons_delete": "🗑 Delete",
     "confirm_delete": "⚠️ Really delete?",
     "deleted": "✅ Deleted!",
+    "manage_buttons_announce": "🕐 Daily announce time",
+    "enter_announce_time": "🕐 At what time should the banner be sent daily?\nFormat: HH:MM (e.g., 10:00)",
+    "announce_time_set": "✅ Daily announcement set to {time}!",
+    "announce_time_invalid": "❌ Invalid format! Enter in HH:MM format (e.g., 10:00)",
 
     "no_participants": "😔 No participants!",
     "winners_selected": "🎉 <b>Winners selected!</b>\n\n{winners}",
@@ -120,6 +129,95 @@ TEXTS = {
         "🟢 Active: {active}\n"
         "🏆 Finished: {finished}"
     ),
+
+    # Auto posts
+    "auto_posts": "📅 Auto posts",
+    "auto_post_add": "➕ Add post",
+    "auto_post_list": "📋 Posts list",
+    "auto_post_send_content": "📨 Send the message (text, photo or video):",
+    "auto_post_send_time": "🕐 Enter time (HH:MM, e.g.: 10:00):",
+    "auto_post_saved": "✅ Post saved! Will be sent every day at {time}.",
+    "auto_post_invalid_time": "❌ Invalid time format! Enter in HH:MM format.",
+    "auto_post_empty": "📭 No posts yet.",
+    "auto_post_item": "#{id} — {time} ⏰ | {status}\n{preview}",
+    "auto_post_deleted": "✅ Post deleted!",
+    "auto_post_active": "🟢 Active",
+    "auto_post_inactive": "🔴 Stopped",
+
+    "ask_reaction_required": (
+        "👍 Should participants react to the banner to be eligible?\n\n"
+        "If 'Yes', winners will only be chosen from users who reacted (any emoji except 👎💩) to the banner."
+    ),
+    "reaction_not_done": "❌ To participate, first react to the contest banner with any emoji!",
+
+    "admins_btn": "👑 Admins",
+    "admins_list": "👑 <b>Admins list</b>\n\nTotal: {count} admins",
+    "admins_empty": "👑 No additional admins.",
+    "admin_add_btn": "➕ Add admin",
+    "admin_enter_user": "👤 Send the user's ID or @username:\n\n<i>The user must have used the bot before.</i>",
+    "admin_added": "✅ <b>{name}</b> is now an admin!",
+    "admin_removed": "✅ Admin removed.",
+    "admin_not_found": "❌ User not found. They may not have used the bot yet.",
+    "admin_already": "⚠️ This user is already an admin!",
+    "admin_is_super": "⚠️ This is the main admin — cannot remove.",
+    "confirm_remove_admin": "⚠️ Remove <b>{name}</b> from admins?",
+
+    "export_btn": "📥 Export (CSV)",
+    "export_empty": "😔 No participants yet.",
+    "export_caption": "📥 <b>{title}</b>\nTotal: {count} participants",
+
+    "contest_stats_btn": "📊 Statistics",
+    "contest_stats": (
+        "📊 <b>Contest statistics</b>\n"
+        "🏷 <b>{title}</b>\n\n"
+        "👥 Participants: <b>{participants}</b>\n"
+        "👍 Reactions: <b>{reactions}</b>\n"
+        "🏆 Winners: <b>{winners}</b>\n"
+        "📊 Status: {status}\n"
+        "📅 End date: {end_date}\n"
+        "{time_info}\n\n"
+        "📈 <b>Last 7 days:</b>\n{daily}"
+    ),
+    "stats_time_left": "⏳ Time left: <b>{hours}h {minutes}m</b>",
+    "stats_finished_at": "✅ Finished: <b>{date}</b>",
+    "stats_no_daily": "No data",
+
+    "contest_ending_soon": (
+        "⏰ <b>Heads up! Contest is ending soon!</b>\n\n"
+        "🏆 Contest <b>{title}</b> ends in <b>{minutes} minutes</b>!\n\n"
+        "You still have a chance to win — invite your friends! 🚀"
+    ),
+
+    "edit_contest": "✏️ Edit",
+    "edit_choose_field": "✏️ What would you like to change?",
+    "edit_field_title": "📝 Title",
+    "edit_field_description": "📝 Description",
+    "edit_field_prizes": "🎁 Prizes",
+    "edit_field_winners_count": "🏆 Winners count",
+    "edit_field_end_date": "📅 End date",
+    "edit_field_banner": "🖼 Banner",
+    "edit_enter_title": "📝 Enter new title:",
+    "edit_enter_description": "📝 Enter new description:",
+    "edit_enter_prizes": "🎁 Enter new prizes:",
+    "edit_enter_winners_count": "🏆 Enter new winners count:",
+    "edit_enter_end_date": "📅 Enter new end date:\nFormat: YYYY-MM-DD HH:MM",
+    "edit_enter_banner": "🖼 Send new banner image or press \"⏭ Skip\" to remove it:",
+    "edit_saved": "✅ Change saved!",
+
+    "broadcast_select_targets": "📢 Where should the message be sent?\n\nSelect channels and users, then press <b>Send</b>.",
+    "broadcast_no_targets": "⚠️ Select at least one target!",
+    "broadcast_send_btn": "📤 Send",
+    "broadcast_users_target": "👥 All users",
+    "broadcast_no_channels": "⚠️ Bot is not an admin in any channel.",
+
+    "broadcast": "📣 Broadcast",
+    "broadcast_send_content": "📨 Send the message to broadcast to all users\n(text, photo or video):",
+    "broadcast_confirm": "📣 Message will be sent to <b>{count}</b> users.\n\nConfirm?",
+    "broadcast_sending": "⏳ Sending... ({count} users)",
+    "broadcast_done": "✅ Delivered: <b>{success}</b>\n❌ Failed: <b>{failed}</b>",
+    "broadcast_confirm_btn": "✅ Send",
+    "broadcast_cancel_btn": "❌ Cancel",
+    "broadcast_cancelled": "❌ Broadcast cancelled.",
 
     "max_reached_notify": "⚠️ Contest {id} reached max participants. Use /winner to pick winners.",
     "winner_command_usage": "Usage: /winner <contest_id>",
